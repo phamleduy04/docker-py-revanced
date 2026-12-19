@@ -16,6 +16,8 @@ on:
         required: false
       KEYSTORE_BASE64:
         required: false
+      CLOAKBROWSER_LICENSE_KEY:
+        required: false
     inputs:
       CI_TEST:
         required: false
@@ -78,6 +80,15 @@ jobs:
         run: |
           echo "${{ secrets.DOCKER_PY_REVANCED_SECRETS }}" >> .env
           echo "Added envs"
+
+      - name: Add CloakBrowser license key
+        env:
+          CLOAKBROWSER_LICENSE_KEY: ${{ secrets.CLOAKBROWSER_LICENSE_KEY }}
+        run: |
+          # cloakbrowser 0.7+ refuses to launch without a license key; the builder container reads it from .env.
+          if [ -n "${CLOAKBROWSER_LICENSE_KEY}" ]; then
+            printf 'CLOAKBROWSER_LICENSE_KEY=%s\n' "${CLOAKBROWSER_LICENSE_KEY}" >> .env
+          fi
 
       - name: Write signing keystore
         env:

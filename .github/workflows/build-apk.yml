@@ -123,6 +123,7 @@ jobs:
       REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
       PERSONAL_ACCESS_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      CLOAKBROWSER_LICENSE_KEY: ${{ secrets.CLOAKBROWSER_LICENSE_KEY }}
 
   upload-to-github:
     name: GitHub Upload
