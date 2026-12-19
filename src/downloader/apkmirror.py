@@ -324,6 +324,9 @@ class ApkMirror(Downloader):
         # (not `instagram-instagram-<version>-release`). Without this alias the direct URL guess always misses, and the
         # 3-page listing fallback cannot reach older builds because Instagram publishes many versions per week.
         "instagram-instagram": ("instagram", "instagram-instagram"),
+        # Google Photos lists at `/google-inc/photos/` but recent releases use `google-photos-<version>-release`.
+        # Photos ships weekly, so the patched version drops off the 3-page listing fallback within weeks.
+        "photos": ("google-photos", "photos"),
     }
 
     @classmethod

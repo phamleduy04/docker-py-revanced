@@ -407,6 +407,20 @@ class APKMirrorDownloaderTests(TestCase):
             urls,
         )
 
+    def test_guess_release_urls_handles_google_photos_prefix(self: Self) -> None:
+        """Google Photos release pages use the 'google-photos' prefix, with the bare listing slug as fallback."""
+        urls = ApkMirror._guess_release_urls(
+            "https://www.apkmirror.com/apk/google-inc/photos/",
+            "7.92.0.977185651",
+        )
+        self.assertEqual(
+            [
+                "https://www.apkmirror.com/apk/google-inc/photos/google-photos-7-92-0-977185651-release/",
+                "https://www.apkmirror.com/apk/google-inc/photos/photos-7-92-0-977185651-release/",
+            ],
+            urls,
+        )
+
     def test_find_specific_version_paginates_listing_when_not_on_first_page(self: Self) -> None:
         """When an older version has fallen off page 1, subsequent listing pages should be inspected."""
         page_1 = """
