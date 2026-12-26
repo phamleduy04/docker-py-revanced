@@ -1,5 +1,6 @@
 """Revanced Configurations."""
 
+import os
 from pathlib import Path
 from typing import Self
 
@@ -22,6 +23,10 @@ class RevancedConfig(object):
         # Prefer explicit PERSONAL_ACCESS_TOKEN if configured, otherwise fall back to GITHUB_TOKEN
         # automatically provided in GitHub Actions runners to avoid requiring manual PAT creation.
         self.personal_access_token = env.str("PERSONAL_ACCESS_TOKEN", None) or env.str("GITHUB_TOKEN", None)
+        if self.personal_access_token:
+            # lastversion resolves `latest-prerelease` tags and only reads its token from the environment.
+            # Without one it shares the CI runner IP's anonymous rate limit, which is often already used up.
+            os.environ.setdefault("GITHUB_API_TOKEN", self.personal_access_token)
         self.dry_run = env.bool("DRY_RUN", False)
         self.global_cli_dl = env.str("GLOBAL_CLI_DL", default_cli)
         self.global_patches_dl = env.str("GLOBAL_PATCHES_DL", default_patches)
