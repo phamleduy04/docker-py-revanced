@@ -5,9 +5,8 @@ on:
     secrets:
       GH_TOKEN:
         required: true
+  # Manual only: this deletes every release and all completed workflow runs, so it must never run on a schedule.
   workflow_dispatch:
-  schedule:
-    - cron: '0 */2 * * *'
 
 jobs:
   cleanup:

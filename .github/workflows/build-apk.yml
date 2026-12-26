@@ -43,11 +43,6 @@ on:
         description: "Apps to be patched. Overrides any env set"
         required: false
         type: string
-      DELETE_OLDER_RELEASES:
-        description: "Delete older Build-* releases before uploading. Disable for partial builds so releases for apps not included in this run aren't lost."
-        required: false
-        type: boolean
-        default: true
   workflow_dispatch:
     inputs:
       GITHUB_UPLOAD:
@@ -85,11 +80,6 @@ on:
         description: "Apps to be patched. Overrides any env set"
         required: false
         type: string
-      DELETE_OLDER_RELEASES:
-        description: "Delete older Build-* releases before uploading. Disable for partial builds so releases for apps not included in this run aren't lost."
-        required: false
-        type: boolean
-        default: true
 
 concurrency:
   group: ${{ github.head_ref || github.run_id }}
@@ -137,13 +127,6 @@ jobs:
         uses: actions/download-artifact@main
         with:
           name: Built-APKs
-
-      - name: Delete Older Releases
-        if: inputs.DELETE_OLDER_RELEASES
-        uses: nikhilbadyal/ghaction-rm-releases@0a58d2ce5d2bf162d18e6c01712cc0e53b2bab45 # v0.8.0
-        with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_PATTERN: "Build*"
 
       - name: Upload Build Artifact
         uses: ncipollo/release-action@main
