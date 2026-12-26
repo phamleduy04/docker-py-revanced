@@ -165,6 +165,16 @@ jobs:
         with:
           detached: true
 
+      - name: Restore downloaded APKs
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !inputs.DEBUG_ENABLED }}
+        with:
+          path: apks/apk-cache
+          # Cache entries are immutable, so each run saves its own key and restores the newest earlier one.
+          key: downloaded-apks-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            downloaded-apks-
+
       - name: Build Revanced APKs
         if: ${{ true && !inputs.DEBUG_ENABLED }}
         run: |
@@ -175,6 +185,29 @@ jobs:
               echo "Using Prod compose file."
               docker compose up --build
           fi
+
+      # These two steps run even after a failed build, so a patching error does not throw away finished downloads.
+      - name: Prune downloaded APKs
+        id: apk_cache
+        if: ${{ always() && !inputs.DEBUG_ENABLED && github.event_name != 'pull_request' }}
+        run: |
+          if [ ! -d apks/apk-cache ]; then
+            exit 0
+          fi
+          # The builder container writes as root, but the cache action reads as the runner user.
+          sudo chown -R "$(id -u):$(id -g)" apks/apk-cache
+          # The builder refreshes the mtime on every reuse, so old files are versions no app needs anymore.
+          find apks/apk-cache -type f -mtime +30 -print -delete
+          if [ -n "$(find apks/apk-cache -type f -print -quit)" ]; then
+            echo "has_files=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save downloaded APKs
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ always() && steps.apk_cache.outputs.has_files == 'true' }}
+        with:
+          path: apks/apk-cache
+          key: downloaded-apks-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Verify at least one APK was patched
         if: ${{ true && !inputs.DEBUG_ENABLED }}

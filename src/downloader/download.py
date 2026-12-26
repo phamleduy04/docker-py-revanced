@@ -1,5 +1,6 @@
 """Downloader Class."""
 
+import hashlib
 import os
 import subprocess
 import zipfile
@@ -18,7 +19,10 @@ from src.app import APP
 from src.config import RevancedConfig
 from src.downloader.codeberg import is_codeberg_url
 from src.exceptions import DownloadError
-from src.utils import handle_request_response, implement_method, request_timeout, session, tool_user_agent
+from src.utils import handle_request_response, implement_method, request_timeout, session, slugify, tool_user_agent
+
+# Clean APKs live apart from patched output and the keystore so CI can persist only this folder between runs.
+APK_CACHE_FOLDER = "apk-cache"
 
 
 class Downloader(object):
@@ -245,6 +249,47 @@ class Downloader(object):
         # Only Morphe accepts APKM safely; every other profile keeps the established APKEditor merge path.
         return file_name.endswith(".apkm") and app.effective_cli_argsf == "morphe-cli"
 
+    @staticmethod
+    def _apk_cache_stem(app: APP, version: str | None) -> str | None:
+        """Return the versioned cache name without its suffix, or None when the version is not known yet."""
+        version_slug = slugify(version or "")
+        # "latest" and failed version guesses would keep matching after a newer APK ships, so they are never cached.
+        if not any(char.isdigit() for char in version_slug):
+            return None
+        # Sources can ship different variants of one version, and Morphe keeps bundles that other patchers need merged.
+        variant = f"{app.download_source}|{app.effective_cli_argsf == 'morphe-cli'}"
+        return f"{app.package_name}-{version_slug}-{hashlib.sha256(variant.encode()).hexdigest()[:8]}"
+
+    def _find_cached_apk(self: Self, app: APP, version: str | None) -> tuple[str, str] | None:
+        """Return the APK saved by an earlier run for this exact app version."""
+        if self.config.disable_caching or not (stem := self._apk_cache_stem(app, version)):
+            return None
+        for suffix in (".apk", ".apkm"):
+            file_name = f"{APK_CACHE_FOLDER}/{stem}{suffix}"
+            file_path = self.config.temp_folder.joinpath(file_name)
+            if file_path.exists():
+                # CI prunes by modification time, so each reuse marks the file as still needed.
+                file_path.touch()
+                logger.info(f"Reusing cached {file_name} for {app.app_name} ({version}).")
+                return file_name, f"cache://{file_path.name}"
+        return None
+
+    def _store_cached_apk(self: Self, app: APP, file_name: str) -> str:
+        """Move a patch-ready APK into the versioned cache and return its new name."""
+        # Downloaders may resolve "latest" to a real version, so read it from the app after the download.
+        if self.config.disable_caching or not (stem := self._apk_cache_stem(app, app.app_version)):
+            return file_name
+        file_path = self.config.temp_folder.joinpath(file_name)
+        if not zipfile.is_zipfile(file_path):
+            # An error page saved as an APK would otherwise break every later run.
+            logger.warning(f"Not caching {file_name} because it is not a valid APK archive.")
+            return file_name
+        cached_name = f"{APK_CACHE_FOLDER}/{stem}{file_path.suffix}"
+        cached_path = self.config.temp_folder.joinpath(cached_name)
+        cached_path.parent.mkdir(exist_ok=True)
+        file_path.replace(cached_path)
+        return cached_name
+
     def download(self: Self, version: str, app: APP, **kwargs: Any) -> tuple[str, str]:
         """Public function to download apk to patch.
 
@@ -256,14 +301,19 @@ class Downloader(object):
         if app.app_name in self.config.existing_downloaded_apks:
             logger.debug(f"Will not download {app.app_name} -v{version} from the internet.")
             return app.app_name, f"local://{app.app_name}"
+        if cached_apk := self._find_cached_apk(app, version):
+            return cached_apk
         if version and version != "latest":
             file_name, app_dl = self.specific_version(app, version)
         else:
             file_name, app_dl = self.latest_version(app, **kwargs)
-        if self._should_patch_download_directly(file_name, app):
-            # The patcher can consume this input as-is, so conversion would remove the split-package shape it needs.
+        if file_name.startswith(f"{APK_CACHE_FOLDER}/"):
+            # The downloader resolved "latest" to an already cached version, which is patch-ready.
             return file_name, app_dl
-        return self.convert_to_apk(file_name), app_dl
+        # Morphe consumes bundles as-is, and conversion would remove the split-package shape it needs.
+        if not self._should_patch_download_directly(file_name, app):
+            file_name = self.convert_to_apk(file_name)
+        return self._store_cached_apk(app, file_name), app_dl
 
     def direct_download(self: Self, dl: str, file_name: str) -> None:
         """Download from DL."""

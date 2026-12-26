@@ -478,6 +478,8 @@ class ApkMirror(Downloader):
                     logger.info(f"Guessed {app.app_version} for {app.app_name}")
                 except ScrapingError:
                     pass
+                if cached_apk := self._find_cached_apk(app, app.app_version):
+                    return cached_apk
             return self.extract_download_link_for_app(download_page, app)
         finally:
             # Release the shared CloakBrowser session once this app's full download chain has finished.

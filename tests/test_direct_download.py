@@ -171,8 +171,8 @@ class DirectDownloadTests(TestCase):
             config = _config(Path(tmp_dir))
             app = cast(
                 "APP",
-                # The downloader only needs the app name for logging and the effective profile for conversion policy.
-                SimpleNamespace(app_name="PIKO_TWITTER", effective_cli_argsf="morphe-cli"),
+                # An unresolved version keeps the versioned APK cache out of this conversion check.
+                SimpleNamespace(app_name="PIKO_TWITTER", app_version="latest", effective_cli_argsf="morphe-cli"),
             )
             downloader = Downloader(config)
 
@@ -197,7 +197,11 @@ class DirectDownloadTests(TestCase):
             app = cast(
                 "APP",
                 # The non-Morphe profile keeps the historical merge behavior even if the source suffix is APKM.
-                SimpleNamespace(app_name="INSTAGRAM_REVANCED", effective_cli_argsf="revanced-cli"),
+                SimpleNamespace(
+                    app_name="INSTAGRAM_REVANCED",
+                    app_version="latest",
+                    effective_cli_argsf="revanced-cli",
+                ),
             )
             downloader = Downloader(config)
 

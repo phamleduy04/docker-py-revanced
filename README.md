@@ -139,6 +139,9 @@ You can use any of the following methods to build.
 | DISABLE_CACHING                                          |          Disable download and resource caching          | False                                                                                                                 |
 
 `*` - Can be overridden for individual app.
+
+Downloaded APKs are kept in `apks/apk-cache` under their app version, and GitHub Actions restores that folder on the next
+build, so the same version is not downloaded twice. Set `DISABLE_CACHING=True` to force a fresh download.
 ### App Level Config
 
 | Env Name                                                      |                                             Description                                              | Default                        |
