@@ -35,6 +35,8 @@ default_build = [
 possible_archs = ["armeabi-v7a", "x86", "x86_64", "arm64-v8a"]
 # Set Java 21 as the minimum required major version for running ReVanced patching toolchain.
 minimum_java_major_version = 21
+# Sent to hosts that reject the browser User-Agent below.
+tool_user_agent = "docker-py-revanced"
 # Use a syntactically valid desktop Chrome identity because APKMirror and artifact hosts may reject impossible browsers.
 request_header = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "

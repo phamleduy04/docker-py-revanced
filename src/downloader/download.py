@@ -16,8 +16,9 @@ from tqdm import tqdm
 
 from src.app import APP
 from src.config import RevancedConfig
+from src.downloader.codeberg import is_codeberg_url
 from src.exceptions import DownloadError
-from src.utils import handle_request_response, implement_method, request_timeout, session
+from src.utils import handle_request_response, implement_method, request_timeout, session, tool_user_agent
 
 
 class Downloader(object):
@@ -61,6 +62,9 @@ class Downloader(object):
         if urlparse(url).path.lower().endswith((".rvp", ".mpp")):
             # Patch bundle endpoints can use content negotiation, so direct downloads request raw binary bytes.
             headers["Accept"] = "application/octet-stream"
+        if is_codeberg_url(url):
+            # Codeberg rejects the shared session's outdated Chrome User-Agent, so identify as this tool instead.
+            headers["User-Agent"] = tool_user_agent
         # Caller-supplied headers, such as APKMirror Referer, intentionally override the generic defaults.
         if extra_headers:
             headers.update(extra_headers)

@@ -14,6 +14,7 @@ from loguru import logger
 
 from src.cli_args import merge_cli_arg_maps
 from src.config import RevancedConfig
+from src.downloader.codeberg import is_codeberg_release_url, resolve_release_asset
 from src.downloader.sources import APKEEP, apk_sources
 from src.exceptions import BuilderError, DownloadError, PatchingFailedError
 from src.utils import slugify, time_zone
@@ -220,13 +221,13 @@ class APP(object):
         ----------
         url : str
             The `url` parameter is a string that represents the URL of the resource you want to download.
-            It can be a URL from GitHub, GitLab, or a local file URL.
+            It can be a URL from GitHub, GitLab, Codeberg, or a local file URL.
         config : RevancedConfig
             The `config` parameter is an instance of the `RevancedConfig` class. It is used to provide
             configuration settings for the download process.
         assets_filter : str
             The `assets_filter` parameter is a string that is used to filter the assets to be downloaded
-            from a GitHub or GitLab repository. It is used when the `url` parameter points at a supported
+            from a GitHub, GitLab or Codeberg repository. It is used when the `url` parameter points at a supported
             release host. The `assets_filter` string is matched against the assets in the repository, and only
             file_name : str
             The `file_name` parameter is a string that represents the name of the file that will be
@@ -252,6 +253,8 @@ class APP(object):
             from src.downloader.gitlab import Gitlab  # noqa: PLC0415
 
             tag, url = Gitlab.patch_resource(url, assets_filter, config)
+        elif is_codeberg_release_url(url):
+            tag, url = resolve_release_asset(url, assets_filter)
         elif url.startswith("local://"):
             return tag, url.split("/")[-1]
         if not file_name:

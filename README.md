@@ -342,6 +342,10 @@ full option details.
     GLOBAL_CLI_DL=https://gitlab.com/example/revanced-cli
     GLOBAL_PATCHES_DL=https://gitlab.com/example/revanced-patches/-/releases/permalink/latest
    ```
+   Codeberg repository and release URLs work the same way. `PERSONAL_ACCESS_TOKEN` is not sent to Codeberg.
+   ```dotenv
+    GLOBAL_PATCHES_DL=https://codeberg.org/example/patches/releases/latest
+   ```
    Resources downloaded from envs and will be used for patching for any **APP_NAME**.
    Unless provided different resource for the individual app.<br><br>
    Tool also support resource config at app level. You can patch A app with X resources while patching B with Y
@@ -363,8 +367,8 @@ full option details.
    The tool will download all specified patch bundles and apply them together using the ReVanced CLI's multiple `-p` argument support.<br>
    If you have want to provide resource locally in the apks folder. You can specify that by mentioning filename
    prefixed with `local://`.<br>
-   _Note_ - The link provided must be DLs. Unless they are from GitHub or GitLab.<br>
-   _Note_ - If your patches resource are available on GitHub/GitLab and you want to select latest resource without
+   _Note_ - The link provided must be DLs. Unless they are from GitHub, GitLab or Codeberg.<br>
+   _Note_ - If your patches resource are available on GitHub/GitLab/Codeberg and you want to select latest resource without
     excluding pre-release you can add `latest-prerelease` to the URL.
     Example:
    ```dotenv

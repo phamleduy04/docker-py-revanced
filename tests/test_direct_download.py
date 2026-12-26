@@ -79,6 +79,18 @@ class DirectDownloadTests(TestCase):
         self.assertEqual("application/octet-stream", request_get.call_args.kwargs["headers"]["Accept"])
         self.assertIn("timeout", request_get.call_args.kwargs)
 
+    def test_codeberg_download_does_not_claim_to_be_chrome(self: Self) -> None:
+        """Codeberg answers 403 to the shared outdated Chrome User-Agent, so its downloads must override it."""
+        url = "https://codeberg.org/hoodles/morphe-patches/releases/download/v1/patches.mpp"
+        with TemporaryDirectory() as tmp_dir:
+            config = _config(Path(tmp_dir))
+            response = _BinaryResponse(b"patch-bundle")
+
+            with patch("src.downloader.download.session.get", return_value=response) as request_get:
+                Downloader(config).direct_download(url, "patches.mpp")
+
+        self.assertEqual("docker-py-revanced", request_get.call_args.kwargs["headers"]["User-Agent"])
+
     def test_existing_partial_file_is_replaced_when_size_does_not_match(self: Self) -> None:
         """Interrupted downloads should be retried instead of treating a partial target as cache-valid."""
         with TemporaryDirectory() as tmp_dir:
