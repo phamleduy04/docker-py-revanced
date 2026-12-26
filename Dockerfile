@@ -1,4 +1,5 @@
-FROM nikhilbadyal/docker-py-revanced-base
+# CI caches this stage where pull requests can read it, so it must never copy project files such as .env or the keystore.
+FROM nikhilbadyal/docker-py-revanced-base AS runtime
 
 # Copy and install Python dependencies
 COPY requirements.txt .
@@ -17,8 +18,10 @@ RUN apt-get -qq update && \
 COPY ./entrypoint /entrypoint
 RUN sed -i 's/\r$//g' /entrypoint && chmod +x /entrypoint
 
-# Copy application code
-COPY . ${APP_HOME}
-
 # Set the default command to run the entrypoint script
 CMD ["bash","/entrypoint"]
+
+FROM runtime
+
+# Copy application code
+COPY . ${APP_HOME}
