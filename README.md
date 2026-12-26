@@ -502,6 +502,9 @@ full option details.
      # Regex example matching versioned MicroG filenames:
      EXTRA_FILES=https://github.com/microg/GmsCore/releases/latest@/com\.google\.android\.gms-\d+\.apk$/
     ```
+    Both formats download from the release in the URL. `@<appName>.apk` takes the first `.apk` in the release and saves
+    it under the name you give, so do not put a version there. `@/<regex-pattern>/` takes the first matching file and
+    keeps its released name, including the version. The pattern cannot contain `,` or `@`.
 12. <a id="custom-exclude-patching"></a>If you want to exclude any patch. Set comma separated patch in `.env` file
     or in `ENVS` in `GitHub secrets` (Recommended) in the format
     ```ini

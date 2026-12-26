@@ -327,7 +327,7 @@ class Downloader(object):
         - Exact name: ``url@filename.ext`` — downloads first asset matching
           the extension, saves as ``filename-output.ext``.
         - Regex: ``url@/pattern/`` — downloads first asset whose name
-          matches the regex pattern.
+          matches the regex pattern, saves as ``<asset name>-output.ext``.
 
         Parameters
         ----------
@@ -340,9 +340,9 @@ class Downloader(object):
                 url, file_spec = extra.split("@")
                 if file_spec.startswith("/") and file_spec.endswith("/"):
                     # Regex mode: the text between `/` delimiters is a regex matched against asset names/URLs.
-                    # The save name is auto-derived from the matched download URL by APP.download.
+                    # Keeping the asset name shows the real version, and `-output` marks the file for release upload.
                     pattern = file_spec[1:-1]
-                    APP.download(url, config, assets_filter=pattern)
+                    APP.download(url, config, assets_filter=pattern, keep_asset_name=True)
                 else:
                     # Exact-match mode (existing behavior): extension-based filter, explicit save name.
                     file_name = file_spec

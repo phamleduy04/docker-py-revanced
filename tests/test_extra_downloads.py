@@ -103,12 +103,27 @@ class ExtraDownloadsRegexModeTests(TestCase):
         ) as mock_download:
             Downloader.extra_downloads(config)
 
-        # Regex mode: no file_name arg, pattern passed directly as assets_filter
+        # Regex mode: no explicit file_name, pattern passed directly as assets_filter
         mock_download.assert_called_once_with(
             "https://github.com/microg/GmsCore/releases/latest",
             config,
             assets_filter=r"com\.google\.android\.gms-\d+\.apk$",
+            keep_asset_name=True,
         )
+
+    def test_regex_mode_saves_under_released_asset_name(self: Self) -> None:
+        """The saved name must carry the real version and the `-output` suffix that release uploads look for."""
+        config = _config()
+        config.extra_download_files = ["https://github.com/MorpheApp/MicroG-RE/releases/latest@/-icon-arm64-v8a.apk/"]
+        asset_url = "https://github.com/MorpheApp/MicroG-RE/releases/download/8.0.0/microg-8.0.0-icon-arm64-v8a.apk"
+
+        with (
+            patch("src.downloader.github.Github.patch_resource", return_value=("8.0.0", asset_url)),
+            patch.object(Downloader, "direct_download") as direct_download,
+        ):
+            Downloader.extra_downloads(config)
+
+        direct_download.assert_called_once_with(asset_url, "microg-8.0.0-icon-arm64-v8a-output.apk")
 
     def test_regex_mode_does_not_include_delimiters_in_filter(self: Self) -> None:
         """The leading and trailing / must be stripped before passing to assets_filter."""
@@ -164,6 +179,7 @@ class ExtraDownloadsRegexModeTests(TestCase):
                 "https://github.com/microg/GmsCore/releases/latest",
                 config,
                 assets_filter=r"com\.google\.android\.gms-\d+\.apk$",
+                keep_asset_name=True,
             ),
         )
 

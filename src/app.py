@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from threading import Lock
 from typing import Any, Self
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 from zoneinfo import ZoneInfo
 
 from loguru import logger
@@ -214,7 +214,14 @@ class APP(object):
         return self.__dict__
 
     @staticmethod
-    def download(url: str, config: RevancedConfig, assets_filter: str, file_name: str = "") -> tuple[str, str]:
+    def download(
+        url: str,
+        config: RevancedConfig,
+        assets_filter: str,
+        file_name: str = "",
+        *,
+        keep_asset_name: bool = False,
+    ) -> tuple[str, str]:
         """The `download` function downloads a file from a given URL & filters the assets based on a given filter.
 
         Parameters
@@ -233,6 +240,8 @@ class APP(object):
             The `file_name` parameter is a string that represents the name of the file that will be
             downloaded. If no value is provided for `file_name`, the function will generate a filename based
             on the URL of the file being downloaded.
+        keep_asset_name : bool
+            Without a `file_name`, save as `<asset name>-output.<ext>` instead of a hash of the URL.
 
         Returns
         -------
@@ -257,7 +266,10 @@ class APP(object):
             tag, url = resolve_release_asset(url, assets_filter)
         elif url.startswith("local://"):
             return tag, url.split("/")[-1]
-        if not file_name:
+        if not file_name and keep_asset_name:
+            asset_path = pathlib.PurePosixPath(unquote(urlparse(url).path))
+            file_name = f"{asset_path.stem}-output{asset_path.suffix}"
+        elif not file_name:
             extension = pathlib.Path(url).suffix
             file_name = APP.generate_filename(url) + extension
         Downloader(config).direct_download(url, file_name)
