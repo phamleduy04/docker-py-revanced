@@ -173,5 +173,14 @@
         "value": "com.google.android.apps.youtube.music.dockerpy"
       }
     ]
+  },
+  {
+    "patchName": "GmsCore / MicroG-RE support",
+    "options": [
+      {
+        "key": "microgVariant",
+        "value": "morphe_gms"
+      }
+    ]
   }
 ]
