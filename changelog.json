@@ -1,1 +1,38 @@
-{}
+{
+    "MorpheApp/MicroG-RE": {
+        "ResourceName": "[MorpheApp/MicroG-RE](https://github.com/MorpheApp/morphe-microg/releases/tag/8.0.2)",
+        "Version": "8.0.2",
+        "Changelog": "## What's Changed\n* fix(gcm): Keep McsService in foreground on Xiaomi devices by @anuraggr in https://github.com/MorpheApp/morphe-microg/pull/500\n* fix(phenotype): Align PhenotypeDeviceConfig proto tags and delta check by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/492\n* fix(phenotype): Support cloned Morphe packages and non-system shared storage by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/493\n* fix(gcm): Stop logging LoginRequest tokens in McsOutputStream by @anuraggr in https://github.com/MorpheApp/morphe-microg/pull/504\n* fix(moduleinstall): Read ApiFeatureRequest.features and map vision.ica by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/494\n* feat(fonts): Support variable font resolution via Google Fonts API by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/495\n* feat(inappreach): Implement InAppReachService via AsyncDataService gRPC by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/496\n* feat(mobstore): Implement MobStoreFileService by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/497\n* feat(auth): Implement GoogleAuthAangService and safe AccountManager visibility by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/498\n* feat(mdisync): Implement MdiSyncService and owner profile sync by @Akash-Sriram in https://github.com/MorpheApp/morphe-microg/pull/499\n* fix(fido): Prevent crash when opening a passkey QR code by @zappybiby in https://github.com/MorpheApp/morphe-microg/pull/509\n* fix(gcm): Check for MIUI/HyperOS in ForegroundServiceOemUtils.isXiaomi() by @anuraggr in https://github.com/MorpheApp/morphe-microg/pull/511\n\n\n**Full Changelog**: https://github.com/MorpheApp/morphe-microg/compare/8.0.1...8.0.2\n",
+        "PublishedOn": "2026-12-30T08:25:23Z"
+    },
+    "REAndroid/APKEditor": {
+        "ResourceName": "[REAndroid/APKEditor](https://github.com/REAndroid/APKEditor/releases/tag/V1.4.9)",
+        "Version": "V1.4.9",
+        "Changelog": "## What's Changed\r\n* Fix: Merging issue #228 \r\n* Fix: Smali wide register handling #229 \r\n\r\n\r\n**Full Changelog**: https://github.com/REAndroid/APKEditor/compare/V1.4.8...V1.4.9",
+        "PublishedOn": "2026-05-19T11:25:01Z"
+    },
+    "MorpheApp/morphe-cli": {
+        "ResourceName": "[MorpheApp/morphe-cli](https://github.com/MorpheApp/morphe-desktop/releases/tag/v2.9.0)",
+        "Version": "v2.9.0",
+        "Changelog": "# [2.9.0](https://github.com/MorpheApp/morphe-desktop/compare/v2.8.0...v2.9.0) (2026-12-27)\n\n\n### Bug Fixes\n\n* Don't reload patch sources when switching modes ([0bebad2](https://github.com/MorpheApp/morphe-desktop/commit/0bebad23fa58c84f451899b23e4c0ed5dd59879f))\n* Improve patch update detection and changelog matching ([cf2e2aa](https://github.com/MorpheApp/morphe-desktop/commit/cf2e2aab5089b669e530206cc1a8b8869c798181))\n* Keep app, source, and brand colors out of Monochrome mode ([1a27cfc](https://github.com/MorpheApp/morphe-desktop/commit/1a27cfc9d6f52f5fb54538c6ef17ce0bba13b52a))\n* Keep renamed patches on Repatch and tell same-named ones apart ([0d35b21](https://github.com/MorpheApp/morphe-desktop/commit/0d35b21f1def25fb31574b26b933f3ac84fe879b))\n* Prevent window flash and resize jump on startup ([15e5088](https://github.com/MorpheApp/morphe-desktop/commit/15e5088c497e3ab8aa1285892750b4b46ae73c1b))\n\n\n### Features\n\n* Add random background mode with rotation interval ([dfabaed](https://github.com/MorpheApp/morphe-desktop/commit/dfabaed097c0dc6eac354b2b57bf51f076369029))\n* Add remote patch source blocklist ([3c086ad](https://github.com/MorpheApp/morphe-desktop/commit/3c086ad765a6bc57f22d8464b130cddf48182554))\n* Add support for APK download helpers ([#507](https://github.com/MorpheApp/morphe-desktop/issues/507)) ([e163b44](https://github.com/MorpheApp/morphe-desktop/commit/e163b4444a3b5795b09311b959eccfec2b3a9124))\n* Redesign home screen ([#505](https://github.com/MorpheApp/morphe-desktop/issues/505)) ([44ffe28](https://github.com/MorpheApp/morphe-desktop/commit/44ffe28f78b64cccd5f8e76855ea1d3c680330cf))\n* Redesign the patches table and source cards ([#498](https://github.com/MorpheApp/morphe-desktop/issues/498)) ([8cfcda1](https://github.com/MorpheApp/morphe-desktop/commit/8cfcda16ad77cc7115365b6cf281506e494350a2))\n\n\n### Performance Improvements\n\n* Save accent color once after dragging, not on every tick ([2c41128](https://github.com/MorpheApp/morphe-desktop/commit/2c4112809f018b4558e8b851bad300420c7296b1))\n",
+        "PublishedOn": "2026-12-27T12:46:17Z"
+    },
+    "k4z3x0r/kazexor-patches": {
+        "ResourceName": "[k4z3x0r/kazexor-patches](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.170.0)",
+        "Version": "v1.170.0",
+        "Changelog": "## [1.170.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.169.0...v1.170.0) (2027-01-02)\n\n### \u2728 New Features\n\n* **locket:** unsend anytime, compact DPI, Vietnamese captions, draft & birthday tracker ([5f71740](https://github.com/k4z3x0r/kazexor-patches/commit/5f7174092f66a77fe99c1f4e0655c7cda5d23373))\n* **zalo:** add Disable root detection toggle & hook ([#451](https://github.com/k4z3x0r/kazexor-patches/issues/451)+) ([f7b1d9b](https://github.com/k4z3x0r/kazexor-patches/commit/f7b1d9b186bc5f8b3a6457ff309a1181e9bd50cb))\n\n\n### Ngu\u1ed3n m\u00e3 c\u1ee7a b\u1ea3n ph\u00e1t h\u00e0nh / Release credits\n\n[B\u1ea3ng ghi c\u00f4ng ti\u1ebfng Vi\u1ec7t](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0/docs/PATCH_CREDITS.md) \u00b7 [English credits](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0/docs/PATCH_CREDITS.en.md) \u00b7 [NOTICE](https://github.com/k4z3x0r/kazexor-patches/blob/v1.170.0/NOTICE)",
+        "PublishedOn": "2027-01-02T03:37:52Z"
+    },
+    "codeberg.org/kveld9/kveld-extra-morphe-patches": {
+        "ResourceName": "[codeberg.org/kveld9/kveld-extra-morphe-patches](https://codeberg.org/kveld9/kveld-extra-morphe-patches/releases/tag/v1.43.0)",
+        "Version": "v1.43.0",
+        "Changelog": "## [1.43.0](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.42.7...v1.43.0) (2027-01-02)\n\n### New Features\n\n* **sube:** prevent unexpected logout on temporary network errors ([07f614a](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/07f614a906522d5dd7a66e51a9daeb2658cb832c))",
+        "PublishedOn": "2027-01-02T04:58:02+01:00"
+    },
+    "arandomhooman/hoomans-morphe-patches": {
+        "ResourceName": "[arandomhooman/hoomans-morphe-patches](https://github.com/arandomhooman/hoomans-morphe-patches/releases/tag/v1.56.2)",
+        "Version": "v1.56.2",
+        "Changelog": "## [1.56.2](https://github.com/arandomhooman/hoomans-morphe-patches/compare/v1.56.1...v1.56.2) (2026-12-27)\n\n### \ud83d\udc1b Bug Fixes\n\n* **poweramp:** keep output plugin callbacks on re-signed builds ([78cef05](https://github.com/arandomhooman/hoomans-morphe-patches/commit/78cef0529227ead9abbb58d2e5a41fa3bf491880))\n",
+        "PublishedOn": "2026-12-27T05:17:09Z"
+    }
+}
